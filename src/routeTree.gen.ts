@@ -10,33 +10,128 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as CartRouteImport } from './routes/cart'
+import { Route as ShopRouteImport } from './routes/shop'
+import { Route as TrackRouteImport } from './routes/track'
+import { Route as ProductsIdRouteImport } from './routes/products/$id'
+import { Route as RepairIndexRouteImport } from './routes/repair.index'
+import { Route as RepairRequestRouteImport } from './routes/repair.request'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CartRoute = CartRouteImport.update({
+  id: '/cart',
+  path: '/cart',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopRoute = ShopRouteImport.update({
+  id: '/shop',
+  path: '/shop',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TrackRoute = TrackRouteImport.update({
+  id: '/track',
+  path: '/track',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductsIdRoute = ProductsIdRouteImport.update({
+  id: '/products/$id',
+  path: '/products/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RepairIndexRoute = RepairIndexRouteImport.update({
+  id: '/repair/',
+  path: '/repair/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RepairRequestRoute = RepairRequestRouteImport.update({
+  id: '/repair/request',
+  path: '/repair/request',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/cart': typeof CartRoute
+  '/shop': typeof ShopRoute
+  '/track': typeof TrackRoute
+  '/products/$id': typeof ProductsIdRoute
+  '/repair/request': typeof RepairRequestRoute
+  '/repair/': typeof RepairIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/cart': typeof CartRoute
+  '/shop': typeof ShopRoute
+  '/track': typeof TrackRoute
+  '/products/$id': typeof ProductsIdRoute
+  '/repair/request': typeof RepairRequestRoute
+  '/repair': typeof RepairIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/cart': typeof CartRoute
+  '/shop': typeof ShopRoute
+  '/track': typeof TrackRoute
+  '/products/$id': typeof ProductsIdRoute
+  '/repair/request': typeof RepairRequestRoute
+  '/repair/': typeof RepairIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/cart'
+    | '/shop'
+    | '/track'
+    | '/products/$id'
+    | '/repair/request'
+    | '/repair/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/admin'
+    | '/cart'
+    | '/shop'
+    | '/track'
+    | '/products/$id'
+    | '/repair/request'
+    | '/repair'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/cart'
+    | '/shop'
+    | '/track'
+    | '/products/$id'
+    | '/repair/request'
+    | '/repair/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRoute
+  CartRoute: typeof CartRoute
+  ShopRoute: typeof ShopRoute
+  TrackRoute: typeof TrackRoute
+  ProductsIdRoute: typeof ProductsIdRoute
+  RepairRequestRoute: typeof RepairRequestRoute
+  RepairIndexRoute: typeof RepairIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +143,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cart': {
+      id: '/cart'
+      path: '/cart'
+      fullPath: '/cart'
+      preLoaderRoute: typeof CartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shop': {
+      id: '/shop'
+      path: '/shop'
+      fullPath: '/shop'
+      preLoaderRoute: typeof ShopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/track': {
+      id: '/track'
+      path: '/track'
+      fullPath: '/track'
+      preLoaderRoute: typeof TrackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products/$id': {
+      id: '/products/$id'
+      path: '/products/$id'
+      fullPath: '/products/$id'
+      preLoaderRoute: typeof ProductsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/repair/': {
+      id: '/repair/'
+      path: '/repair'
+      fullPath: '/repair/'
+      preLoaderRoute: typeof RepairIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/repair/request': {
+      id: '/repair/request'
+      path: '/repair/request'
+      fullPath: '/repair/request'
+      preLoaderRoute: typeof RepairRequestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRoute,
+  CartRoute: CartRoute,
+  ShopRoute: ShopRoute,
+  TrackRoute: TrackRoute,
+  ProductsIdRoute: ProductsIdRoute,
+  RepairRequestRoute: RepairRequestRoute,
+  RepairIndexRoute: RepairIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

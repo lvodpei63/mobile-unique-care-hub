@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- UI is Persian, RTL (`dir="rtl"` on html), Vazirmatn font; prices are integer Toman. Why: target market is Iran.
+- Products/orders/repairs live in Lovable Cloud tables; public repair create/track goes through security-definer RPCs `create_repair` / `track_repair` (code + phone). Why: anon must never read repairs table.
+- Admin access = `admin` row in user_roles; first signed-up account becomes admin via trigger. Why: owner bootstraps without manual SQL.
+- Cart lives in localStorage (`mu-cart`); orders are pay-after-confirmation (no online payment yet).
