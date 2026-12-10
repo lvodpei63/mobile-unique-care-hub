@@ -15,9 +15,12 @@ export function ProductThumb({ p, big }: { p: Product; big?: boolean }) {
   return (
     <div className={`product-picture ${big ? "product-picture-large" : ""}`}>
       {image ? (
-        <img src={image} alt={p.name} loading={big ? "eager" : "lazy"}  />
+        <img src={image} alt={p.name} loading={big ? "eager" : "lazy"} />
       ) : (
-        <Icon className={big ? "size-28 text-primary/70" : "size-14 text-primary/60"} strokeWidth={1.3} />
+        <Icon
+          className={big ? "size-28 text-primary/70" : "size-14 text-primary/60"}
+          strokeWidth={1.3}
+        />
       )}
     </div>
   );
@@ -34,10 +37,14 @@ export function ProductCard({ p }: { p: Product }) {
       </Link>
       <div className="mt-auto flex items-end justify-between gap-1">
         <div className="min-w-0">
-          {p.old_price ? <p className="text-[11px] text-muted-foreground line-through">{toman(p.old_price)}</p> : null}
+          {p.old_price ? (
+            <p className="text-[11px] text-muted-foreground line-through">{toman(p.old_price)}</p>
+          ) : null}
           <p className="truncate text-xs font-bold sm:text-sm">{toman(p.price)}</p>
         </div>
-        <Button variant="unstyled" size="unstyled"
+        <Button
+          variant="unstyled"
+          size="unstyled"
           aria-label={`افزودن ${p.name} به سبد`}
           disabled={p.stock <= 0}
           onClick={() => {

@@ -36,11 +36,19 @@ export function CartProvider({ children }: { children: ReactNode }) {
       return [...prev, { ...item, qty: 1 }];
     });
   const setQty: Cart["setQty"] = (id, qty) =>
-    setItems((prev) => (qty <= 0 ? prev.filter((i) => i.id !== id) : prev.map((i) => (i.id === id ? { ...i, qty } : i))));
+    setItems((prev) =>
+      qty <= 0
+        ? prev.filter((i) => i.id !== id)
+        : prev.map((i) => (i.id === id ? { ...i, qty } : i)),
+    );
   const clear = () => setItems([]);
   const total = items.reduce((s, i) => s + i.price * i.qty, 0);
   const count = items.reduce((s, i) => s + i.qty, 0);
-  return <CartContext.Provider value={{ items, add, setQty, clear, total, count }}>{children}</CartContext.Provider>;
+  return (
+    <CartContext.Provider value={{ items, add, setQty, clear, total, count }}>
+      {children}
+    </CartContext.Provider>
+  );
 }
 
 export function useCart(): Cart {

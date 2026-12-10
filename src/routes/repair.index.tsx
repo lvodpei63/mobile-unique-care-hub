@@ -33,28 +33,57 @@ function RepairPrices() {
       <PageHeader title="استعلام قیمت تعمیرات" subtitle="برند و مدل گوشی را انتخاب کنید" />
       <div className="space-y-3 px-4 pt-4">
         <div className="grid grid-cols-2 gap-2">
-          <select aria-label="برند" className={inputCls} value={brand} onChange={(e) => { setBrand(e.target.value); setModel(""); }}>
+          <select
+            aria-label="برند"
+            className={inputCls}
+            value={brand}
+            onChange={(e) => {
+              setBrand(e.target.value);
+              setModel("");
+            }}
+          >
             <option value="">همه برندها</option>
-            {brands.map((b) => <option key={b}>{b}</option>)}
+            {brands.map((b) => (
+              <option key={b}>{b}</option>
+            ))}
           </select>
-          <select aria-label="مدل" className={inputCls} value={model} onChange={(e) => setModel(e.target.value)}>
+          <select
+            aria-label="مدل"
+            className={inputCls}
+            value={model}
+            onChange={(e) => setModel(e.target.value)}
+          >
             <option value="">همه مدل‌ها</option>
-            {models.map((m) => <option key={m}>{m}</option>)}
+            {models.map((m) => (
+              <option key={m}>{m}</option>
+            ))}
           </select>
         </div>
         <ul className="space-y-2">
           {rows.map((r) => (
-            <li key={r.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-lg bg-card p-3.5 shadow-card">
+            <li
+              key={r.id}
+              className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-lg bg-card p-3.5 shadow-card"
+            >
               <div className="min-w-0">
                 <p className="font-bold">{r.service}</p>
-                <p className="truncate text-xs text-muted-foreground">{r.brand} {r.model} · زمان: {r.duration}</p>
+                <p className="truncate text-xs text-muted-foreground">
+                  {r.brand} {r.model} · زمان: {r.duration}
+                </p>
               </div>
               <p className="text-sm font-extrabold">{toman(r.price)}</p>
             </li>
           ))}
         </ul>
-        <p className="text-xs text-muted-foreground">قیمت‌ها تقریبی است و پس از عیب‌یابی نهایی می‌شود.</p>
-        <Link to="/repair/request" className="block w-full rounded-full bg-accent py-3.5 text-center font-extrabold text-accent-foreground">ثبت درخواست تعمیر</Link>
+        <p className="text-xs text-muted-foreground">
+          قیمت‌ها تقریبی است و پس از عیب‌یابی نهایی می‌شود.
+        </p>
+        <Link
+          to="/repair/request"
+          className="block w-full rounded-full bg-accent py-3.5 text-center font-extrabold text-accent-foreground"
+        >
+          ثبت درخواست تعمیر
+        </Link>
       </div>
     </div>
   );

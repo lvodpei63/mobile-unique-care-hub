@@ -24,13 +24,21 @@ export function AppShell({ children }: { children: ReactNode }) {
             {tabs.map((t) => {
               const active = t.to === "/" ? path === "/" : path.startsWith(t.to);
               return (
-                <Link key={t.to} to={t.to} className={`relative flex flex-col items-center gap-1 py-2.5 text-[11px] ${active ? "font-bold text-primary" : "text-muted-foreground"}`}>
-                  <span className={`flex h-7 w-12 items-center justify-center rounded-full ${active ? "bg-accent" : ""}`}>
+                <Link
+                  key={t.to}
+                  to={t.to}
+                  className={`relative flex flex-col items-center gap-1 py-2.5 text-[11px] ${active ? "font-bold text-primary" : "text-muted-foreground"}`}
+                >
+                  <span
+                    className={`flex h-7 w-12 items-center justify-center rounded-full ${active ? "bg-accent" : ""}`}
+                  >
                     <t.icon className="size-5" />
                   </span>
                   {t.label}
                   {t.to === "/cart" && count > 0 && (
-                    <span className="absolute top-1 left-1/2 -translate-x-4 rounded-full bg-destructive px-1.5 text-[10px] text-destructive-foreground">{count.toLocaleString("fa-IR")}</span>
+                    <span className="absolute top-1 left-1/2 -translate-x-4 rounded-full bg-destructive px-1.5 text-[10px] text-destructive-foreground">
+                      {count.toLocaleString("fa-IR")}
+                    </span>
                   )}
                 </Link>
               );
