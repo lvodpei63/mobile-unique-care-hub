@@ -204,6 +204,17 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      create_order: {
+        Args: {
+          _address: string
+          _city: string
+          _items: Json
+          _name: string
+          _note: string
+          _phone: string
+        }
+        Returns: string
+      }
       create_repair: {
         Args: {
           _address: string

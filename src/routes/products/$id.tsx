@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { ChevronRight } from "lucide-react";
@@ -49,13 +50,13 @@ function ProductPage() {
             {p.old_price ? <p className="text-xs text-muted-foreground line-through">{toman(p.old_price)}</p> : null}
             <p className="text-lg font-extrabold">{toman(p.price)}</p>
           </div>
-          <button
+          <Button variant="unstyled" size="unstyled"
             disabled={p.stock <= 0}
             onClick={() => { cart.add({ id: p.id, name: p.name, price: p.price }); toast.success("به سبد خرید اضافه شد"); }}
             className="rounded-full bg-primary px-6 py-3 font-bold text-primary-foreground disabled:opacity-40"
           >
             افزودن به سبد
-          </button>
+          </Button>
         </div>
       </div>
     </div>

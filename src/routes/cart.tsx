@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Minus, Plus } from "lucide-react";
@@ -35,17 +36,16 @@ function CartPage() {
       return;
     }
     setBusy(true);
-    const { error } = await supabase.from("orders").insert({
-      customer_name: form.name.trim(),
-      phone: normalizeDigits(form.phone).trim(),
-      city: form.city.trim(),
-      address: form.address.trim(),
-      note: form.note.trim(),
-      items: cart.items,
-      total: cart.total,
+    const { error } = await supabase.rpc("create_order", {
+      _name: form.name.trim(),
+      _phone: normalizeDigits(form.phone).trim(),
+      _city: form.city.trim(),
+      _address: form.address.trim(),
+      _note: form.note.trim(),
+      _items: cart.items.map((i) => ({ id: i.id, qty: i.qty })),
     });
     setBusy(false);
-    if (error) { toast.error("ثبت سفارش انجام نشد، دوباره تلاش کنید"); return; }
+    if (error) { toast.error("ثبت سفارش انجام نشد؛ موجودی و اطلاعات ارسال را بررسی کنید"); return; }
     cart.clear();
     setDone(true);
   }
@@ -75,20 +75,20 @@ function CartPage() {
           <>
             <ul className="space-y-2">
               {cart.items.map((i) => (
-                <li key={i.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-2xl bg-card p-3 shadow-card">
+                <li key={i.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-lg bg-card p-3 shadow-card">
                   <div className="min-w-0">
                     <p className="truncate font-semibold">{i.name}</p>
                     <p className="text-sm text-muted-foreground">{toman(i.price)}</p>
                   </div>
                   <div className="flex items-center gap-2">
-                    <button aria-label="افزایش" onClick={() => cart.setQty(i.id, i.qty + 1)} className="flex size-8 items-center justify-center rounded-full bg-secondary"><Plus className="size-4" /></button>
+                    <Button variant="unstyled" size="unstyled" aria-label="افزایش" onClick={() => cart.setQty(i.id, i.qty + 1)} className="flex size-8 items-center justify-center rounded-full bg-secondary"><Plus className="size-4" /></Button>
                     <span className="w-5 text-center font-bold">{i.qty.toLocaleString("fa-IR")}</span>
-                    <button aria-label="کاهش" onClick={() => cart.setQty(i.id, i.qty - 1)} className="flex size-8 items-center justify-center rounded-full bg-secondary"><Minus className="size-4" /></button>
+                    <Button variant="unstyled" size="unstyled" aria-label="کاهش" onClick={() => cart.setQty(i.id, i.qty - 1)} className="flex size-8 items-center justify-center rounded-full bg-secondary"><Minus className="size-4" /></Button>
                   </div>
                 </li>
               ))}
             </ul>
-            <div className="mt-4 flex justify-between rounded-2xl bg-primary p-4 text-primary-foreground">
+            <div className="mt-4 flex justify-between rounded-lg bg-primary p-4 text-primary-foreground">
               <span>جمع کل</span><span className="font-extrabold">{toman(cart.total)}</span>
             </div>
             <form onSubmit={submit} className="mt-5 space-y-3">
@@ -98,7 +98,7 @@ function CartPage() {
               <Field label="شهر"><input className={inputCls} value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} /></Field>
               <Field label="آدرس کامل"><textarea className={inputCls} rows={3} value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} /></Field>
               <Field label="توضیحات (اختیاری)"><input className={inputCls} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} /></Field>
-              <button disabled={busy} className="w-full rounded-full bg-accent py-3.5 font-extrabold text-accent-foreground disabled:opacity-50">{busy ? "در حال ثبت…" : "ثبت سفارش"}</button>
+              <Button variant="unstyled" size="unstyled" disabled={busy} className="w-full rounded-full bg-accent py-3.5 font-extrabold text-accent-foreground disabled:opacity-50">{busy ? "در حال ثبت…" : "ثبت سفارش"}</Button>
               <p className="text-center text-xs text-muted-foreground">پرداخت پس از تماس و تأیید سفارش انجام می‌شود.</p>
             </form>
           </>

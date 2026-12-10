@@ -44,7 +44,7 @@ function RepairPrices() {
         </div>
         <ul className="space-y-2">
           {rows.map((r) => (
-            <li key={r.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-2xl bg-card p-3.5 shadow-card">
+            <li key={r.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-lg bg-card p-3.5 shadow-card">
               <div className="min-w-0">
                 <p className="font-bold">{r.service}</p>
                 <p className="truncate text-xs text-muted-foreground">{r.brand} {r.model} · زمان: {r.duration}</p>

@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Store, Truck } from "lucide-react";
@@ -64,9 +65,9 @@ function RepairRequest() {
             { v: "in_store", label: "تحویل حضوری", icon: Store },
             { v: "courier", label: "ارسال با پیک", icon: Truck },
           ].map((m) => (
-            <button type="button" key={m.v} onClick={() => setF({ ...f, method: m.v })} className={`flex flex-col items-center gap-1 rounded-2xl border-2 p-3 text-sm font-bold ${f.method === m.v ? "border-primary bg-secondary" : "border-transparent bg-card"}`}>
+            <Button variant="unstyled" size="unstyled" type="button" key={m.v} onClick={() => setF({ ...f, method: m.v })} className={`flex flex-col items-center gap-1 rounded-lg border-2 p-3 text-sm font-bold ${f.method === m.v ? "border-primary bg-secondary" : "border-transparent bg-card"}`}>
               <m.icon className="size-6" />{m.label}
-            </button>
+            </Button>
           ))}
         </div>
         <Field label="نام و نام خانوادگی"><input className={inputCls} value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></Field>
@@ -83,7 +84,7 @@ function RepairRequest() {
         {f.method === "courier" && (
           <Field label="آدرس دریافت گوشی"><textarea className={inputCls} rows={2} value={f.address} onChange={(e) => setF({ ...f, address: e.target.value })} /></Field>
         )}
-        <button disabled={busy} className="w-full rounded-full bg-accent py-3.5 font-extrabold text-accent-foreground disabled:opacity-50">{busy ? "در حال ثبت…" : "ثبت درخواست"}</button>
+        <Button variant="unstyled" size="unstyled" disabled={busy} className="w-full rounded-full bg-accent py-3.5 font-extrabold text-accent-foreground disabled:opacity-50">{busy ? "در حال ثبت…" : "ثبت درخواست"}</Button>
       </form>
     </div>
   );

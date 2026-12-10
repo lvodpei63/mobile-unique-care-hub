@@ -30,7 +30,10 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- UI is Persian, RTL (`dir="rtl"` on html), Vazirmatn font; prices are integer Toman. Why: target market is Iran.
+- Set document direction and shared typography in the root layout; keep semantic styling in global tokens. Why: consistent layout across all pages.
 - Products/orders/repairs live in Lovable Cloud tables; public repair create/track goes through security-definer RPCs `create_repair` / `track_repair` (code + phone). Why: anon must never read repairs table.
-- Admin access = `admin` row in user_roles; first signed-up account becomes admin via trigger. Why: owner bootstraps without manual SQL.
+- Admin access = `admin` row in user_roles; only a verified owner account is explicitly granted admin. Why: public signup must never grant elevated access.
 - Cart lives in localStorage (`mu-cart`); orders are pay-after-confirmation (no online payment yet).
+
+- Orders use create_order RPC to recalculate catalog prices and reserve stock atomically. Why: client totals and quantities cannot be trusted.
+- Local asset pointers supply initial catalog imagery when a product has no owner-uploaded photo. Why: no external hotlinks.

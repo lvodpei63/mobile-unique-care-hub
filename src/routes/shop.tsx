@@ -40,7 +40,7 @@ function Shop() {
           value={q ?? ""}
           onChange={(e) => navigate({ to: ".", search: (prev) => ({ ...prev, q: e.target.value || undefined }), replace: true })}
           placeholder="جستجوی محصول یا برند…"
-          className="w-full rounded-xl border bg-card px-4 py-3 text-sm outline-hidden focus:ring-2 focus:ring-ring"
+          className="w-full rounded-lg border bg-card px-4 py-3 text-sm outline-hidden focus:ring-2 focus:ring-ring"
         />
         <div className="mt-3 flex gap-2">
           {cats.map((x) => (

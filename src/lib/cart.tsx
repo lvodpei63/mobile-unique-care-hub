@@ -14,6 +14,7 @@ const CartContext = createContext<Cart | null>(null);
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
+  const [loaded, setLoaded] = useState(false);
   useEffect(() => {
     try {
       const raw = localStorage.getItem("mu-cart");
@@ -21,10 +22,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
     } catch {
       /* ignore */
     }
+    setLoaded(true);
   }, []);
   useEffect(() => {
+    if (!loaded) return;
     localStorage.setItem("mu-cart", JSON.stringify(items));
-  }, [items]);
+  }, [items, loaded]);
 
   const add: Cart["add"] = (item) =>
     setItems((prev) => {

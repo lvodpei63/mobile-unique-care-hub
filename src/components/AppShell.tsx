@@ -16,11 +16,11 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { count } = useCart();
   const isAdmin = path.startsWith("/admin");
   return (
-    <div className="mx-auto min-h-screen max-w-3xl pb-24">
+    <div className="mx-auto min-h-screen max-w-5xl pb-24">
       {children}
       {!isAdmin && (
         <nav className="fixed inset-x-0 bottom-0 z-40 border-t bg-card/95 backdrop-blur">
-          <div className="mx-auto grid max-w-3xl grid-cols-5">
+          <div className="mx-auto grid max-w-5xl grid-cols-5">
             {tabs.map((t) => {
               const active = t.to === "/" ? path === "/" : path.startsWith(t.to);
               return (
@@ -44,7 +44,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
 export function PageHeader({ title, subtitle }: { title: string; subtitle?: string }) {
   return (
-    <header className="bg-hero rounded-b-3xl px-5 pt-6 pb-7 text-primary-foreground">
+    <header className="bg-hero px-5 pt-6 pb-7 text-primary-foreground">
       <h1 className="text-xl font-extrabold">{title}</h1>
       {subtitle && <p className="mt-1 text-sm opacity-80">{subtitle}</p>}
     </header>

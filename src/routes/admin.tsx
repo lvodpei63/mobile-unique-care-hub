@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -44,7 +45,8 @@ function AdminPage() {
     queryKey: ["is-admin", session?.user.id],
     enabled: !!session,
     queryFn: async () => {
-      const { data } = await supabase.from("user_roles").select("role").eq("user_id", session!.user.id).eq("role", "admin");
+      if (!session) return false;
+      const { data } = await supabase.from("user_roles").select("role").eq("user_id", session.user.id).eq("role", "admin");
       return (data?.length ?? 0) > 0;
     },
   });
@@ -55,7 +57,7 @@ function AdminPage() {
     return (
       <div className="p-8 text-center">
         <p>این حساب دسترسی مدیریت ندارد.</p>
-        <button onClick={() => supabase.auth.signOut()} className="mt-4 rounded-full bg-secondary px-5 py-2">خروج</button>
+        <Button variant="unstyled" size="unstyled" onClick={() => supabase.auth.signOut()} className="mt-4 rounded-full bg-secondary px-5 py-2">خروج</Button>
       </div>
     );
   return <Dashboard email={session.user.email ?? ""} />;
@@ -71,7 +73,7 @@ function Login() {
     setBusy(true);
     if (mode === "in") {
       const { error } = await supabase.auth.signInWithPassword({ email, password });
-      if (error) toast.error("ایمیل یا رمز عبور اشتباه است");
+      if (error) toast.error("ورود انجام نشد؛ ایمیل، رمز عبور و تأیید ایمیل را بررسی کنید");
     } else {
       const { error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: `${window.location.origin}/admin` } });
       if (error) toast.error("ثبت‌نام انجام نشد: " + error.message);
@@ -86,11 +88,11 @@ function Login() {
       <form onSubmit={submit} className="space-y-3">
         <Field label="ایمیل"><input dir="ltr" type="email" className={inputCls} value={email} onChange={(e) => setEmail(e.target.value)} /></Field>
         <Field label="رمز عبور"><input dir="ltr" type="password" className={inputCls} value={password} onChange={(e) => setPassword(e.target.value)} /></Field>
-        <button disabled={busy} className="w-full rounded-full bg-primary py-3.5 font-bold text-primary-foreground disabled:opacity-50">{mode === "in" ? "ورود" : "ساخت حساب مدیر"}</button>
+        <Button variant="unstyled" size="unstyled" disabled={busy} className="w-full rounded-full bg-primary py-3.5 font-bold text-primary-foreground disabled:opacity-50">{mode === "in" ? "ورود" : "ساخت حساب"}</Button>
       </form>
-      <button onClick={() => setMode(mode === "in" ? "up" : "in")} className="mt-4 w-full text-sm text-muted-foreground">
+      <Button variant="unstyled" size="unstyled" onClick={() => setMode(mode === "in" ? "up" : "in")} className="mt-4 w-full text-sm text-muted-foreground">
         {mode === "in" ? "حساب ندارید؟ ساخت حساب" : "حساب دارید؟ ورود"}
-      </button>
+      </Button>
       <Link to="/" className="mt-6 block text-center text-sm text-primary">بازگشت به فروشگاه</Link>
     </div>
   );
@@ -116,13 +118,13 @@ function Dashboard({ email }: { email: string }) {
         </div>
         <div className="flex gap-2">
           <Link to="/" className="rounded-full bg-secondary px-3 py-2 text-sm">فروشگاه</Link>
-          <button aria-label="خروج" onClick={() => supabase.auth.signOut()} className="rounded-full bg-secondary p-2"><LogOut className="size-5" /></button>
+          <Button variant="unstyled" size="unstyled" aria-label="خروج" onClick={() => supabase.auth.signOut()} className="rounded-full bg-secondary p-2"><LogOut className="size-5" /></Button>
         </div>
       </div>
       <Stats />
       <div className="mt-4 flex gap-2 overflow-x-auto pb-1">
         {tabs.map((t) => (
-          <button key={t.k} onClick={() => setTab(t.k)} className={`shrink-0 rounded-full px-4 py-2 text-sm font-semibold ${tab === t.k ? "bg-primary text-primary-foreground" : "bg-secondary"}`}>{t.label}</button>
+          <Button variant="unstyled" size="unstyled" key={t.k} onClick={() => setTab(t.k)} className={`shrink-0 rounded-full px-4 py-2 text-sm font-semibold ${tab === t.k ? "bg-primary text-primary-foreground" : "bg-secondary"}`}>{t.label}</Button>
         ))}
       </div>
       <div className="mt-4">
@@ -161,7 +163,7 @@ function Stats() {
   return (
     <div className="mt-4 grid grid-cols-3 gap-2">
       {items.map((i) => (
-        <div key={i.l} className="bg-hero rounded-2xl p-3 text-primary-foreground">
+        <div key={i.l} className="bg-hero rounded-lg p-3 text-primary-foreground">
           <p className="text-[11px] opacity-80">{i.l}</p>
           <p className="mt-1 truncate text-sm font-extrabold">{i.v}</p>
         </div>
@@ -190,7 +192,7 @@ function RepairsAdmin() {
   return (
     <ul className="space-y-3">
       {data.map((r) => (
-        <li key={r.id} className="rounded-2xl bg-card p-4 shadow-card">
+        <li key={r.id} className="rounded-lg bg-card p-4 shadow-card">
           <div className="flex justify-between gap-2 text-sm">
             <span className="font-bold">{r.customer_name} · <span dir="ltr">{r.phone}</span></span>
             <span dir="ltr" className="text-muted-foreground">{r.tracking_code}</span>
@@ -217,7 +219,7 @@ function RepairEditor({ r, onSave }: { r: Tables["repairs"]["Row"]; onSave: (p: 
       </select>
       <input aria-label="هزینه" className={inputCls} inputMode="numeric" placeholder="هزینه (تومان)" value={price} onChange={(e) => setPrice(e.target.value.replace(/\D/g, ""))} />
       <input aria-label="یادداشت برای مشتری" className={`${inputCls} col-span-2`} placeholder="یادداشت برای مشتری" value={note} onChange={(e) => setNote(e.target.value)} />
-      <button onClick={() => onSave({ status, estimated_price: price ? Number(price) : null, admin_note: note })} className="col-span-2 rounded-full bg-primary py-2.5 text-sm font-bold text-primary-foreground">ذخیره تغییرات</button>
+      <Button variant="unstyled" size="unstyled" onClick={() => onSave({ status, estimated_price: price ? Number(price) : null, admin_note: note })} className="col-span-2 rounded-full bg-primary py-2.5 text-sm font-bold text-primary-foreground">ذخیره تغییرات</Button>
     </div>
   );
 }
@@ -232,7 +234,7 @@ function OrdersAdmin() {
       {data.map((o) => {
         const items = Array.isArray(o.items) ? (o.items as { name?: string; qty?: number }[]) : [];
         return (
-          <li key={o.id} className="rounded-2xl bg-card p-4 shadow-card">
+          <li key={o.id} className="rounded-lg bg-card p-4 shadow-card">
             <div className="flex justify-between gap-2 text-sm">
               <span className="font-bold">{o.customer_name} · <span dir="ltr">{o.phone}</span></span>
               <span className="text-muted-foreground">{new Date(o.created_at).toLocaleDateString("fa-IR")}</span>
@@ -307,8 +309,8 @@ function ProductsAdmin() {
         <Field label="لینک تصویر (اختیاری)"><input dir="ltr" className={inputCls} value={f.image_url} onChange={(e) => set({ image_url: e.target.value })} /></Field>
         <Field label="توضیحات"><textarea className={inputCls} rows={3} value={f.description} onChange={(e) => set({ description: e.target.value })} /></Field>
         <div className="grid grid-cols-2 gap-2">
-          <button onClick={save} className="rounded-full bg-primary py-3 font-bold text-primary-foreground">ذخیره</button>
-          <button onClick={() => setEdit(null)} className="rounded-full bg-secondary py-3 font-bold">انصراف</button>
+          <Button variant="unstyled" size="unstyled" onClick={save} className="rounded-full bg-primary py-3 font-bold text-primary-foreground">ذخیره</Button>
+          <Button variant="unstyled" size="unstyled" onClick={() => setEdit(null)} className="rounded-full bg-secondary py-3 font-bold">انصراف</Button>
         </div>
       </div>
     );
@@ -316,18 +318,18 @@ function ProductsAdmin() {
 
   return (
     <div>
-      <button onClick={() => setEdit({ id: null, f: emptyProduct })} className="mb-3 flex w-full items-center justify-center gap-2 rounded-full bg-accent py-3 font-bold text-accent-foreground"><Plus className="size-5" />افزودن محصول</button>
+      <Button variant="unstyled" size="unstyled" onClick={() => setEdit({ id: null, f: emptyProduct })} className="mb-3 flex w-full items-center justify-center gap-2 rounded-full bg-accent py-3 font-bold text-accent-foreground"><Plus className="size-5" />افزودن محصول</Button>
       {isLoading && <p className="text-muted-foreground">در حال بارگذاری…</p>}
       <ul className="space-y-2">
         {data?.map((p) => (
-          <li key={p.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-2xl bg-card p-3 shadow-card">
+          <li key={p.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-lg bg-card p-3 shadow-card">
             <div className="min-w-0">
               <p className="truncate font-semibold">{p.name} {!p.active && <span className="text-xs text-destructive">(مخفی)</span>}</p>
               <p className="text-xs text-muted-foreground">{toman(p.price)} · موجودی {p.stock.toLocaleString("fa-IR")}</p>
             </div>
             <div className="flex gap-1">
-              <button aria-label="ویرایش" onClick={() => setEdit({ id: p.id, f: { name: p.name, brand: p.brand, category: p.category, price: String(p.price), old_price: p.old_price ? String(p.old_price) : "", stock: String(p.stock), image_url: p.image_url ?? "", description: p.description, active: p.active } })} className="rounded-full bg-secondary p-2"><Pencil className="size-4" /></button>
-              <button aria-label="حذف" onClick={() => remove(p)} className="rounded-full bg-secondary p-2 text-destructive"><Trash2 className="size-4" /></button>
+              <Button variant="unstyled" size="unstyled" aria-label="ویرایش" onClick={() => setEdit({ id: p.id, f: { name: p.name, brand: p.brand, category: p.category, price: String(p.price), old_price: p.old_price ? String(p.old_price) : "", stock: String(p.stock), image_url: p.image_url ?? "", description: p.description, active: p.active } })} className="rounded-full bg-secondary p-2"><Pencil className="size-4" /></Button>
+              <Button variant="unstyled" size="unstyled" aria-label="حذف" onClick={() => remove(p)} className="rounded-full bg-secondary p-2 text-destructive"><Trash2 className="size-4" /></Button>
             </div>
           </li>
         ))}
@@ -352,22 +354,22 @@ function PricesAdmin() {
   }
   return (
     <div>
-      <div className="grid grid-cols-2 gap-2 rounded-2xl bg-card p-3 shadow-card">
+      <div className="grid grid-cols-2 gap-2 rounded-lg bg-card p-3 shadow-card">
         <input className={inputCls} placeholder="برند" value={f.brand} onChange={(e) => setF({ ...f, brand: e.target.value })} />
         <input className={inputCls} placeholder="مدل" value={f.model} onChange={(e) => setF({ ...f, model: e.target.value })} />
         <input className={`${inputCls} col-span-2`} placeholder="نوع خدمت (مثلاً تعویض باتری)" value={f.service} onChange={(e) => setF({ ...f, service: e.target.value })} />
         <input className={inputCls} inputMode="numeric" placeholder="قیمت (تومان)" value={f.price} onChange={(e) => setF({ ...f, price: e.target.value.replace(/\D/g, "") })} />
         <input className={inputCls} placeholder="زمان انجام" value={f.duration} onChange={(e) => setF({ ...f, duration: e.target.value })} />
-        <button onClick={add} className="col-span-2 rounded-full bg-accent py-2.5 font-bold text-accent-foreground">افزودن تعرفه</button>
+        <Button variant="unstyled" size="unstyled" onClick={add} className="col-span-2 rounded-full bg-accent py-2.5 font-bold text-accent-foreground">افزودن تعرفه</Button>
       </div>
       <ul className="mt-3 space-y-2">
         {data?.map((r) => (
-          <li key={r.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-2xl bg-card p-3 shadow-card">
+          <li key={r.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-lg bg-card p-3 shadow-card">
             <div className="min-w-0">
               <p className="truncate font-semibold">{r.service} — {r.brand} {r.model}</p>
               <p className="text-xs text-muted-foreground">{toman(r.price)} · {r.duration}</p>
             </div>
-            <button aria-label="حذف" onClick={() => remove(r.id)} className="rounded-full bg-secondary p-2 text-destructive"><Trash2 className="size-4" /></button>
+            <Button variant="unstyled" size="unstyled" aria-label="حذف" onClick={() => remove(r.id)} className="rounded-full bg-secondary p-2 text-destructive"><Trash2 className="size-4" /></Button>
           </li>
         ))}
       </ul>
@@ -392,7 +394,7 @@ function CustomersAdmin() {
   return (
     <ul className="space-y-2">
       {list.map((c) => (
-        <li key={c.phone} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-2xl bg-card p-3 shadow-card">
+        <li key={c.phone} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-lg bg-card p-3 shadow-card">
           <div className="min-w-0">
             <p className="truncate font-semibold">{c.name}</p>
             <a href={`tel:${c.phone}`} dir="ltr" className="text-xs text-primary">{c.phone}</a>

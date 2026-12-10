@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { z } from "zod";
@@ -49,10 +50,10 @@ function Track() {
       <form onSubmit={submit} className="space-y-3 px-4 pt-4">
         <Field label="کد پیگیری"><input dir="ltr" className={inputCls} placeholder="MU123456" value={code} onChange={(e) => setCode(e.target.value)} /></Field>
         <Field label="شماره موبایل"><input className={inputCls} inputMode="tel" value={phone} onChange={(e) => setPhone(e.target.value)} /></Field>
-        <button disabled={busy} className="w-full rounded-full bg-primary py-3.5 font-extrabold text-primary-foreground disabled:opacity-50">{busy ? "در حال جستجو…" : "پیگیری"}</button>
+        <Button variant="unstyled" size="unstyled" disabled={busy} className="w-full rounded-full bg-primary py-3.5 font-extrabold text-primary-foreground disabled:opacity-50">{busy ? "در حال جستجو…" : "پیگیری"}</Button>
       </form>
       {res && (
-        <div className="mx-4 mt-5 rounded-2xl bg-card p-4 shadow-card">
+        <div className="mx-4 mt-5 rounded-lg bg-card p-4 shadow-card">
           <div className="flex justify-between text-sm"><span className="font-bold">{res.brand} {res.model}</span><span dir="ltr" className="text-muted-foreground">{res.tracking_code}</span></div>
           <p className="mt-1 text-sm text-muted-foreground">{res.issue}</p>
           <p className="mt-3 inline-block rounded-full bg-accent px-3 py-1 text-sm font-bold text-accent-foreground">{repairStatus[res.status] ?? res.status}</p>
@@ -67,7 +68,7 @@ function Track() {
             </ol>
           )}
           {res.estimated_price != null && <p className="mt-4 text-sm">هزینه تعمیر: <b>{toman(res.estimated_price)}</b></p>}
-          {res.admin_note && <p className="mt-2 rounded-xl bg-secondary p-3 text-sm">{res.admin_note}</p>}
+          {res.admin_note && <p className="mt-2 rounded-lg bg-secondary p-3 text-sm">{res.admin_note}</p>}
         </div>
       )}
     </div>
