@@ -1,7 +1,7 @@
 # Mobile Unique
-- [ ] Finish Persian RTL storefront and product imagery.
-- [ ] Verify cart → saved order with server-calculated prices.
-- [ ] Verify repair request, collection address and private tracking.
-- [ ] Verify admin products, orders, customers and repairs.
-- [ ] Secure owner-only admin activation (waiting on owner's email).
-- [ ] Run focused tests and mobile/desktop checks.
+- [x] Persian RTL storefront and product imagery.
+- [x] Cart → saved order with server-calculated prices.
+- [x] Repair request, collection address and private tracking.
+- [x] Admin products, orders, customers, repairs and tariff editing.
+- [ ] Owner-only admin activation: waiting on the owner's email and verified account.
+- [x] Focused tests and mobile/desktop checks.
