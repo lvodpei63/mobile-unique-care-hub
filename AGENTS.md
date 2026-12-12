@@ -33,6 +33,7 @@ use the editor.
 - Set document direction and shared typography in the root layout; keep semantic styling in global tokens. Why: consistent layout across all pages.
 - Products/orders/repairs live in Lovable Cloud tables; public repair create/track goes through security-definer RPCs `create_repair` / `track_repair` (code + phone). Why: anon must never read repairs table.
 - Admin access = `admin` row in user_roles; only a verified owner account is explicitly granted admin. Why: public signup must never grant elevated access.
+- The admin screen calls an authenticated server function that revalidates the user, email confirmation and database role; table RLS remains the final read/write boundary. Keep roles separate for future staff permissions. Why: client UI checks alone cannot authorize private data.
 - Cart lives in localStorage (`mu-cart`); orders are pay-after-confirmation (no online payment yet).
 
 - Orders use create_order RPC to recalculate catalog prices and reserve stock atomically. Why: client totals and quantities cannot be trusted.

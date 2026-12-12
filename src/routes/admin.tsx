@@ -11,6 +11,8 @@ import type { Database } from "@/integrations/supabase/types";
 import { normalizeDigits, orderStatus, repairStatus, toman } from "@/lib/format";
 import { Field, inputCls } from "@/components/Field";
 import { emailConfirmationRedirect } from "@/lib/auth-redirect";
+import { useServerFn } from "@tanstack/react-start";
+import { checkAdminAccess } from "@/lib/admin-access.functions";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
@@ -49,23 +51,30 @@ function useSession() {
 
 function AdminPage() {
   const { session, ready } = useSession();
+  const checkAccess = useServerFn(checkAdminAccess);
+  const qc = useQueryClient();
+  async function signOut() {
+    await qc.cancelQueries();
+    qc.clear();
+    await supabase.auth.signOut();
+  }
   const role = useQuery({
     queryKey: ["is-admin", session?.user.id],
     enabled: !!session,
-    queryFn: async () => {
-      if (!session) return false;
-      const { data } = await supabase
-        .from("user_roles")
-        .select("role")
-        .eq("user_id", session.user.id)
-        .eq("role", "admin");
-      return (data?.length ?? 0) > 0;
-    },
+    queryFn: () => checkAccess(),
   });
   if (!ready) return <p className="p-8 text-center text-muted-foreground">در حال بارگذاری…</p>;
   if (!session) return <Login />;
   if (role.isLoading)
     return <p className="p-8 text-center text-muted-foreground">در حال بررسی دسترسی…</p>;
+  if (role.isError)
+    return (
+      <div className="p-8 text-center">
+        <p>بررسی دسترسی انجام نشد؛ اتصال را بررسی کنید.</p>
+        <Button onClick={() => role.refetch()} className="mt-4">تلاش مجدد</Button>
+        <Button onClick={signOut} variant="secondary" className="mt-4 ms-2">خروج</Button>
+      </div>
+    );
   if (!role.data)
     return (
       <div className="p-8 text-center">
@@ -73,14 +82,14 @@ function AdminPage() {
         <Button
           variant="unstyled"
           size="unstyled"
-          onClick={() => supabase.auth.signOut()}
+          onClick={signOut}
           className="mt-4 rounded-full bg-secondary px-5 py-2"
         >
           خروج
         </Button>
       </div>
     );
-  return <Dashboard email={session.user.email ?? ""} />;
+  return <Dashboard email={session.user.email ?? ""} onSignOut={signOut} />;
 }
 
 function Login() {
@@ -161,7 +170,7 @@ const tabs = [
 ] as const;
 type TabKey = (typeof tabs)[number]["k"];
 
-function Dashboard({ email }: { email: string }) {
+function Dashboard({ email, onSignOut }: { email: string; onSignOut: () => Promise<void> }) {
   const [tab, setTab] = useState<TabKey>("repairs");
   return (
     <div className="px-4 pt-4">
@@ -180,7 +189,7 @@ function Dashboard({ email }: { email: string }) {
             variant="unstyled"
             size="unstyled"
             aria-label="خروج"
-            onClick={() => supabase.auth.signOut()}
+            onClick={onSignOut}
             className="rounded-full bg-secondary p-2"
           >
             <LogOut className="size-5" />
