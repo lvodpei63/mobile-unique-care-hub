@@ -37,3 +37,4 @@ use the editor.
 
 - Orders use create_order RPC to recalculate catalog prices and reserve stock atomically. Why: client totals and quantities cannot be trusted.
 - Local asset pointers supply initial catalog imagery when a product has no owner-uploaded photo. Why: no external hotlinks.
+- Signup email redirects use the shared canonical published return address in auth-redirect.ts, not window.location.origin. Why: temporary editor hosts cannot reliably receive email verification redirects.

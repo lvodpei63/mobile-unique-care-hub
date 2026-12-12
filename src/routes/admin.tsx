@@ -10,6 +10,7 @@ import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
 import { normalizeDigits, orderStatus, repairStatus, toman } from "@/lib/format";
 import { Field, inputCls } from "@/components/Field";
+import { emailConfirmationRedirect } from "@/lib/auth-redirect";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
@@ -97,7 +98,7 @@ function Login() {
       const { error } = await supabase.auth.signUp({
         email,
         password,
-        options: { emailRedirectTo: `${window.location.origin}/admin` },
+        options: { emailRedirectTo: emailConfirmationRedirect },
       });
       if (error) toast.error("ثبت‌نام انجام نشد: " + error.message);
       else toast.success("ایمیل تأیید ارسال شد؛ لینک داخل ایمیل را بزنید");
