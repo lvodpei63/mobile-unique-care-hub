@@ -15,6 +15,13 @@
       "when": 1796885573925,
       "tag": "0001_secure_shop_and_admin_access",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797187072521,
+      "tag": "0002_admin_panel_permissions",
+      "breakpoints": true
     }
   ]
 }

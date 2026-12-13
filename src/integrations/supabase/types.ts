@@ -14,6 +14,43 @@ export type Database = {
   }
   public: {
     Tables: {
+      activity_log: {
+        Row: {
+          action: string
+          actor_email: string | null
+          actor_id: string | null
+          changes: NonNullable<Json>
+          created_at: string
+          id: number
+          record_id: string | null
+          summary: string
+          table_name: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_email?: string | null
+          actor_id?: string | null
+          changes?: NonNullable<Json>
+          created_at?: string
+          id?: never
+          record_id?: string | null
+          summary?: string
+          table_name: string
+        }
+        Update: {
+          action?: string
+          actor_email?: string | null
+          actor_id?: string | null
+          changes?: NonNullable<Json>
+          created_at?: string
+          id?: never
+          record_id?: string | null
+          summary?: string
+          table_name?: string
+        }
+        Relationships: []
+      }
       orders: {
         Row: {
           address: string
@@ -23,7 +60,9 @@ export type Database = {
           id: string
           items: NonNullable<Json>
           note: string
+          payment_status: string
           phone: string
+          shipping_status: string
           status: string
           total: number
         }
@@ -36,7 +75,9 @@ export type Database = {
           id?: string
           items?: NonNullable<Json>
           note?: string
+          payment_status?: string
           phone: string
+          shipping_status?: string
           status?: string
           total?: number
         }
@@ -48,19 +89,50 @@ export type Database = {
           id?: string
           items?: NonNullable<Json>
           note?: string
+          payment_status?: string
           phone?: string
+          shipping_status?: string
           status?: string
           total?: number
         }
         Relationships: []
+      }
+      product_costs: {
+        Row: {
+          product_id: string
+          purchase_price: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          product_id: string
+          purchase_price?: number
+          updated_at?: string
+        }
+        Update: {
+          product_id?: string
+          purchase_price?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_costs_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: true
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       products: {
         Row: {
           active: boolean
           brand: string
           category: string
+          condition: string
           created_at: string
           description: string
+          featured: boolean
           id: string
           image_url: string | null
           name: string
@@ -73,8 +145,10 @@ export type Database = {
           active?: boolean
           brand?: string
           category?: string
+          condition?: string
           created_at?: string
           description?: string
+          featured?: boolean
           id?: string
           image_url?: string | null
           name: string
@@ -86,8 +160,10 @@ export type Database = {
           active?: boolean
           brand?: string
           category?: string
+          condition?: string
           created_at?: string
           description?: string
+          featured?: boolean
           id?: string
           image_url?: string | null
           name?: string
@@ -99,6 +175,7 @@ export type Database = {
       }
       repair_prices: {
         Row: {
+          active: boolean
           brand: string
           created_at: string
           duration: string
@@ -109,6 +186,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          active?: boolean
           brand: string
           created_at?: string
           duration?: string
@@ -118,6 +196,7 @@ export type Database = {
           service: string
         }
         Update: {
+          active?: boolean
           brand?: string
           created_at?: string
           duration?: string
@@ -142,6 +221,7 @@ export type Database = {
           model: string
           phone: string
           status: string
+          technician_note: string
           tracking_code: string
           updated_at: string
         }
@@ -159,6 +239,7 @@ export type Database = {
           model: string
           phone: string
           status?: string
+          technician_note?: string
           tracking_code: string
           updated_at?: string
         }
@@ -175,7 +256,76 @@ export type Database = {
           model?: string
           phone?: string
           status?: string
+          technician_note?: string
           tracking_code?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      staff_permissions: {
+        Row: {
+          created_at: string
+          granted_by: string | null
+          permission: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          granted_by?: string | null
+          permission: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          granted_by?: string | null
+          permission?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      store_settings: {
+        Row: {
+          address: string
+          banners: NonNullable<Json>
+          free_shipping_over: number | null
+          hours: string
+          id: number
+          instagram: string
+          order_methods: NonNullable<Json>
+          phone: string
+          promo_text: string
+          shipping_fee: number
+          shipping_note: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          address?: string
+          banners?: NonNullable<Json>
+          free_shipping_over?: number | null
+          hours?: string
+          id?: number
+          instagram?: string
+          order_methods?: NonNullable<Json>
+          phone?: string
+          promo_text?: string
+          shipping_fee?: number
+          shipping_note?: string
+          updated_at?: string
+        }
+        Update: {
+          address?: string
+          banners?: NonNullable<Json>
+          free_shipping_over?: number | null
+          hours?: string
+          id?: number
+          instagram?: string
+          order_methods?: NonNullable<Json>
+          phone?: string
+          promo_text?: string
+          shipping_fee?: number
+          shipping_note?: string
           updated_at?: string
         }
         Relationships: []
@@ -204,6 +354,18 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_customers: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          history: Json
+          last_activity: string
+          name: string
+          orders: number
+          phone: string
+          repairs: number
+          spent: number
+        }[]
+      }
       create_order: {
         Args: {
           _address: string
@@ -227,12 +389,29 @@ export type Database = {
         }
         Returns: string
       }
+      has_permission: {
+        Args: { _perm: string; _user_id: string }
+        Returns: boolean
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
         Returns: boolean
+      }
+      list_staff: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          email: string
+          permissions: string[]
+          user_id: string
+        }[]
+      }
+      my_access: { Args: Record<PropertyKey, never>; Returns: Json }
+      set_staff_permissions: {
+        Args: { _email: string; _permissions: string[] }
+        Returns: string
       }
       track_repair: {
         Args: { _code: string; _phone: string }
