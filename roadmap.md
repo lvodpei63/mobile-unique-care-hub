@@ -8,3 +8,7 @@
 - [x] Focused tests and mobile/desktop checks.
 - [x] Email confirmation redirect: hosted Site URL and allowlist verified; signup now uses published /admin; routing tests, live signup request, confirmed session and published page HTTP 200 checked. Confirmation unchanged.
 - [ ] Publish redirect correction and verify a fresh email link end-to-end: waits on publication and access to a real test inbox (reserved test addresses are rejected).
+- [ ] Expand existing admin product, tariff, order, repair and customer controls without replacing the panel.
+- [ ] Enforce staff permission boundaries, private costs, customer ownership and activity history.
+- [ ] Add staff invitations, reports, homepage management, store settings and image uploads.
+- [ ] Verify real storage, admin flows and negative permission tests; preserve existing records.

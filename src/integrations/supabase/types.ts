@@ -51,6 +51,33 @@ export type Database = {
         }
         Relationships: []
       }
+      order_costs: {
+        Row: {
+          created_at: string
+          order_id: string
+          total_cost: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          order_id: string
+          total_cost?: number | null
+        }
+        Update: {
+          created_at?: string
+          order_id?: string
+          total_cost?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_costs_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: true
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       orders: {
         Row: {
           address: string
@@ -65,6 +92,7 @@ export type Database = {
           shipping_status: string
           status: string
           total: number
+          user_id: string | null
         }
         ComputedFields: never
         Insert: {
@@ -80,6 +108,7 @@ export type Database = {
           shipping_status?: string
           status?: string
           total?: number
+          user_id?: string | null
         }
         Update: {
           address?: string
@@ -94,6 +123,7 @@ export type Database = {
           shipping_status?: string
           status?: string
           total?: number
+          user_id?: string | null
         }
         Relationships: []
       }
@@ -224,6 +254,7 @@ export type Database = {
           technician_note: string
           tracking_code: string
           updated_at: string
+          user_id: string | null
         }
         ComputedFields: never
         Insert: {
@@ -242,6 +273,7 @@ export type Database = {
           technician_note?: string
           tracking_code: string
           updated_at?: string
+          user_id?: string | null
         }
         Update: {
           address?: string
@@ -259,6 +291,7 @@ export type Database = {
           technician_note?: string
           tracking_code?: string
           updated_at?: string
+          user_id?: string | null
         }
         Relationships: []
       }
@@ -408,7 +441,9 @@ export type Database = {
           user_id: string
         }[]
       }
+      management_report: { Args: { _days: number }; Returns: Json }
       my_access: { Args: Record<PropertyKey, never>; Returns: Json }
+      my_records: { Args: Record<PropertyKey, never>; Returns: Json }
       set_staff_permissions: {
         Args: { _email: string; _permissions: string[] }
         Returns: string

@@ -22,6 +22,20 @@
       "when": 1797187072521,
       "tag": "0002_admin_panel_permissions",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797232124705,
+      "tag": "0003_secure_customer_staff_and_reporting",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797232177391,
+      "tag": "0004_store_media_and_private_tracking",
+      "breakpoints": true
     }
   ]
 }
