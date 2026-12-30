@@ -1,14 +1,18 @@
-# Welcome to your Lovable project
+# Mobile Unique Care Hub
+
+می‌خواهم یک اپلیکیشن حرفه‌ای برای فروشگاه موبایل Mobile Unique بسازم که شامل فروش گوشی و لوازم جانبی، استعلام قیمت تعمیرات موبایل، ثبت درخواست تعمیر، امکان ارسال گوشی برای تعمیر و پیگیری وضعیت تعمیرات باشد. همچنین یک پنل مدیریت اختصاصی برای مدیریت محصولات، سفارش‌ها، مشتریان و تعمیرات داشته باشد. برنامه کاملاً فارسی، راست‌چین، مدرن و مناسب گوشی‌های اندرویدی باشد.»
 
 This project was built with [Lovable](https://lovable.dev).
 
+**Live app**: https://mobile-unique-care-hub.lovable.app
+
 ## Build with Lovable
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/d2fb743f-9c66-4206-8316-7bc3a33e3643).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
@@ -20,10 +24,3 @@ cd <repository-name>
 npm i
 npm run dev
 ```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
